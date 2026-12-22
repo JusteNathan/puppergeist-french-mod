@@ -1,6 +1,6 @@
 # Héberger le mod et publier le guide Steam
 
-Fichier prêt à envoyer : `dist/PUPPERGEIST-Traduction-Francaise.zip` (environ 0,2 Mo).
+Fichier prêt à envoyer : `dist/PUPPERGEIST-Traduction-Francaise.zip` (environ 0,9 Mo).
 Il contient le dossier `PUPPERGEIST-Traduction-Francaise/` avec le mod, les scripts, le README et le guide.
 
 ## Option 1 — GitHub Releases (recommandé)
@@ -15,7 +15,7 @@ Gratuit, lien stable, pas de compte vendeur, téléchargement direct.
 5. Joins `dist/PUPPERGEIST-Traduction-Francaise.zip` dans **Attach binaries**.
 6. Publie. Le lien de téléchargement est l'URL du fichier `.zip` de la release.
 
-Le fichier `dist/PUPPERGEIST-Traduction-Francaise.zip.sha256` donne l'empreinte SHA-256 du zip, à coller dans la release.
+GitHub affiche l'empreinte SHA-256 du zip à côté du fichier dans la release.
 
 ## Option 2 — itch.io
 
