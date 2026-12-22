@@ -103,6 +103,8 @@ original_hash() {
 # Empreintes des versions precedentes du mod, pour autoriser une mise a jour.
 previous_mod_hash() {
   case "$1" in
+    "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle")
+      printf '%s\n' "b54b239b6aecb6bf0187a2848fb243a9422b355c640e892d7b401a42f2b9adc8" ;;
     "Puppergeist_Data/sharedassets2.assets")
       printf '%s\n' "32d243056a0b336c44ee5ed5aec040ca224673b5dcf4a190acd17dbc9e8f3a3d" ;;
   esac
