@@ -6,14 +6,15 @@ Contenu :
   mod/Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle
   mod/Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle
   mod/Puppergeist_Data/StreamingAssets/aa/catalog.bin
-                                        <- les 4 fichiers du mod (remplacent les fichiers d'origine)
+  mod/Puppergeist_Data/sharedassets2.assets
+                                        <- les 5 fichiers du mod (remplacent les fichiers d'origine)
   Traduction-Francaise.sh               <- lanceur Linux / Steam Deck (menu : installer, desinstaller, etat)
   Traduction-Francaise.bat              <- lanceur Windows (menu : installer, desinstaller, etat)
   Traduction-Francaise.ps1              <- script appele par le .bat
   GUIDE-STEAM.md                        <- guide complet a copier dans un guide Steam
 
 Le lanceur trouve le dossier du jeu tout seul. A l'installation, il sauvegarde
-les 4 fichiers d'origine dans le dossier "backup" cree a cote du script, puis
+les 5 fichiers d'origine dans le dossier "backup" cree a cote du script, puis
 copie les fichiers francais dans le jeu. A la desinstallation, il restaure les
 originaux depuis "backup". Le jeu revient a l'anglais.
 
@@ -49,10 +50,13 @@ REGLES
   - Fermer le jeu avant d'installer ou de desinstaller.
   - Ne pas supprimer le dossier "backup" : il contient les fichiers d'origine du jeu
     necessaires a la desinstallation.
-  - Installation manuelle possible : copie les 4 fichiers de mod/ vers le meme chemin
-    dans le dossier du jeu. Sauvegarde d'abord les 4 fichiers d'origine toi-meme.
+  - Installation manuelle possible : copie les 5 fichiers de mod/ vers le meme chemin
+    dans le dossier du jeu. Sauvegarde d'abord les 5 fichiers d'origine toi-meme.
   - catalog.bin met a jour les CRC des deux bundles modifies : sans lui, le jeu
     refuse de charger les textes francais (erreur CRC Mismatch / No translation found).
+  - sharedassets2.assets contient les dialogues (Yarn Spinner) : le jeu les lit
+    dans cet objet "en" et non dans les bundles de localisation. Sans ce fichier,
+    les menus sont en francais mais les dialogues restent en anglais.
   - Apres une mise a jour Steam du jeu, relancer "Etat" :
       "original (jeu non modifie)"      = jeu propre, mod non installe.
       "installe (identique au mod)"     = traduction active.

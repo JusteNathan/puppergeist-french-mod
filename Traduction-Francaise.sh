@@ -12,6 +12,7 @@ MOD_FILES=(
   "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle"
   "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle"
   "Puppergeist_Data/StreamingAssets/aa/catalog.bin"
+  "Puppergeist_Data/sharedassets2.assets"
 )
 GAME_REL="steamapps/common/Puppergeist"
 
@@ -94,6 +95,8 @@ original_hash() {
       printf '%s\n' "a3b6720e44dcf3cd76e36dfa27e98b415f8052a1f43080ee9df9a611307d4d8f" ;;
     "Puppergeist_Data/StreamingAssets/aa/catalog.bin")
       printf '%s\n' "1ed4dd36a4d5a127203be55b6c1bcc9b878c4616919c73aa27f52215dd20366d" ;;
+    "Puppergeist_Data/sharedassets2.assets")
+      printf '%s\n' "2c675698967edbd3d5917c3cbfdbf8b68b48b31cf979feee0bf54430a6605da0" ;;
   esac
 }
 

@@ -8,14 +8,15 @@
 
 ## Ce que contient le mod
 
-Quatre fichiers, qui remplacent les fichiers anglais du jeu :
+Cinq fichiers, qui remplacent les fichiers anglais du jeu :
 
 - `Puppergeist_Data/Managed/Assembly-CSharp.dll` — affiche « Français » dans le menu Langue.
+- `Puppergeist_Data/sharedassets2.assets` — dialogues (Yarn Spinner) en français.
 - `Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle` — textes français.
 - `Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle` — images de score françaises (« Chien Vedette !! », « Bon Garçon ! », « Ouaf... »).
 - `Puppergeist_Data/StreamingAssets/aa/catalog.bin` — met à jour les CRC des deux bundles modifiés, pour que le jeu accepte de les charger.
 
-Le script sauvegarde les quatre fichiers d'origine dans un dossier `backup` avant de les remplacer. La désinstallation les restaure et le jeu revient en anglais.
+Le script sauvegarde les cinq fichiers d'origine dans un dossier `backup` avant de les remplacer. La désinstallation les restaure et le jeu revient en anglais.
 
 ---
 
@@ -31,10 +32,10 @@ Le script sauvegarde les quatre fichiers d'origine dans un dossier `backup` avan
 
 ### Installation manuelle (si le script échoue)
 
-L'installation manuelle ne crée pas de sauvegarde automatique. Sauvegardez d'abord les quatre fichiers d'origine au même endroit.
+L'installation manuelle ne crée pas de sauvegarde automatique. Sauvegardez d'abord les cinq fichiers d'origine au même endroit.
 
 1. Dans Steam : clic droit sur **Puppergeist** → **Gérer** → **Parcourir les fichiers locaux**.
-2. Copiez le dossier `mod/Puppergeist_Data` du mod par-dessus celui du jeu (acceptez de remplacer les 4 fichiers).
+2. Copiez le dossier `mod/Puppergeist_Data` du mod par-dessus celui du jeu (acceptez de remplacer les 5 fichiers).
 3. Lancez le jeu. Pour revenir en anglais, restaurez vos copies d'origine ou utilisez « Vérifier l'intégrité des fichiers du jeu » dans Steam.
 
 ### Le jeu est sur un autre disque ?
@@ -82,7 +83,7 @@ bash Traduction-Francaise.sh install --path "/chemin/.../steamapps/common/Pupper
 
 ## Désinstaller
 
-Relancez le script et choisissez **`2`** (Désinstaller). Il restaure les quatre fichiers d'origine depuis `backup`. Le jeu revient en anglais.
+Relancez le script et choisissez **`2`** (Désinstaller). Il restaure les cinq fichiers d'origine depuis `backup`. Le jeu revient en anglais.
 
 En ligne de commande : remplacez `install` par `uninstall`.
 

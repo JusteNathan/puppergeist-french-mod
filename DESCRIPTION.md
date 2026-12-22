@@ -14,9 +14,9 @@ Ce mod traduit Puppergeist en français : menus, options, dialogues, textes de d
 
 **Simple.** Décompressez l'archive, lancez `Traduction-Francaise.bat` sous Windows ou `bash Traduction-Francaise.sh` sous Linux, choisissez « Installer ». Le script trouve le dossier du jeu tout seul, y compris sur un autre disque ou une autre bibliothèque Steam. Pour les pressés, une installation manuelle en trois étapes est expliquée dans le guide.
 
-**Propre.** Le mod remplace quatre fichiers du jeu : `Assembly-CSharp.dll`, deux bundles de localisation et `catalog.bin` (qui contient les CRC des bundles). Avant de les remplacer, le script copie les originaux dans un dossier `backup`. Une option « Désinstaller » les restaure et le jeu redevient anglais, comme avant.
+**Propre.** Le mod remplace cinq fichiers du jeu : `Assembly-CSharp.dll`, `sharedassets2.assets` (les dialogues), deux bundles de localisation et `catalog.bin` (qui contient les CRC des bundles). Avant de les remplacer, le script copie les originaux dans un dossier `backup`. Une option « Désinstaller » les restaure et le jeu redevient anglais, comme avant.
 
-**Sûr.** Avant d'installer, le script vérifie que le jeu est fermé, que les quatre fichiers du jeu sont bien présents et que la sauvegarde est cohérente. Chaque copie est comparée à l'original pour confirmer que l'installation est correcte. Une option « État » indique si la traduction est installée, si le jeu est propre, ou si une mise à jour Steam a modifié un fichier.
+**Sûr.** Avant d'installer, le script vérifie que le jeu est fermé, que les cinq fichiers du jeu sont bien présents et que la sauvegarde est cohérente. Chaque copie est comparée à l'original pour confirmer que l'installation est correcte. Une option « État » indique si la traduction est installée, si le jeu est propre, ou si une mise à jour Steam a modifié un fichier.
 
 **Sans dépendance.** Pas de logiciel tiers, pas de compte, rien à installer en dehors du jeu.
 

@@ -10,7 +10,8 @@ $ModFiles  = @(
     'Puppergeist_Data\Managed\Assembly-CSharp.dll',
     'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-string-tables-english(en)_assets_all.bundle',
     'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-assets-english(en)_assets_all.bundle',
-    'Puppergeist_Data\StreamingAssets\aa\catalog.bin'
+    'Puppergeist_Data\StreamingAssets\aa\catalog.bin',
+    'Puppergeist_Data\sharedassets2.assets'
 )
 $GameRel   = 'steamapps\common\Puppergeist'
 
@@ -101,6 +102,7 @@ function Get-OriginalHash([string]$Rel) {
         'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-string-tables-english(en)_assets_all.bundle' { return '7FDBED25EA1E0B3CA14A890F48AA67408BC96DA71402C7330D52C0053997C78B' }
         'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-assets-english(en)_assets_all.bundle' { return 'A3B6720E44DCF3CD76E36DFA27E98B415F8052A1F43080EE9DF9A611307D4D8F' }
         'Puppergeist_Data\StreamingAssets\aa\catalog.bin' { return '1ED4DD36A4D5A127203BE55B6C1BCC9B878C4616919C73AA27F52215DD20366D' }
+        'Puppergeist_Data\sharedassets2.assets' { return '2C675698967EDBD3D5917C3CBFDBF8B68B48B31CF979FEEE0BF54430A6605DA0' }
     }
     return ''
 }
