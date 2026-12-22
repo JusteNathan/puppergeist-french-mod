@@ -109,8 +109,8 @@ function Get-OriginalHash([string]$Rel) {
 
 function Get-PreviousModHash([string]$Rel) {
     switch ($Rel) {
-        'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-string-tables-english(en)_assets_all.bundle' { return 'B54B239B6AECB6BF0187A2848FB243A9422B355C640E892D7B401A42F2B9ADC8' }
-        'Puppergeist_Data\sharedassets2.assets' { return '32D243056A0B336C44EE5ED5AEC040CA224673B5DCF4A190ACD17DBC9E8F3A3D' }
+        'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-string-tables-english(en)_assets_all.bundle' { return '3061ABD4E90DCB90C5F8ED2F1E90E319315A2ECEEBB43B9B156E7B2CE37A2C20' }
+        'Puppergeist_Data\sharedassets2.assets' { return 'FE62C26849F3FDA54B9D97DAECE0944472FB6897FEA6D95F8E315437F65A219C' }
     }
     return ''
 }

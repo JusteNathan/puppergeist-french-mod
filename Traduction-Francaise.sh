@@ -104,9 +104,9 @@ original_hash() {
 previous_mod_hash() {
   case "$1" in
     "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle")
-      printf '%s\n' "b54b239b6aecb6bf0187a2848fb243a9422b355c640e892d7b401a42f2b9adc8" ;;
+      printf '%s\n' "3061abd4e90dcb90c5f8ed2f1e90e319315a2eceebb43b9b156e7b2ce37a2c20" ;;
     "Puppergeist_Data/sharedassets2.assets")
-      printf '%s\n' "32d243056a0b336c44ee5ed5aec040ca224673b5dcf4a190acd17dbc9e8f3a3d" ;;
+      printf '%s\n' "fe62c26849f3fda54b9d97daece0944472fb6897fea6d95f8e315437f65a219c" ;;
   esac
 }
 
