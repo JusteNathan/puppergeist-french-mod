@@ -107,6 +107,13 @@ function Get-OriginalHash([string]$Rel) {
     return ''
 }
 
+function Get-PreviousModHash([string]$Rel) {
+    switch ($Rel) {
+        'Puppergeist_Data\sharedassets2.assets' { return '32D243056A0B336C44EE5ED5AEC040CA224673B5DCF4A190ACD17DBC9E8F3A3D' }
+    }
+    return ''
+}
+
 function Do-Install([string]$Game) {
     if (-not (Test-Payload)) { return $false }
     if (-not (Test-GamePath $Game)) { return $false }
@@ -133,7 +140,8 @@ function Do-Install([string]$Game) {
                 return $false
             }
         } elseif (Test-Path -LiteralPath $backup -PathType Leaf) {
-            if (-not (Test-SameFile $backup $target)) {
+            $hash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
+            if (-not (Test-SameFile $backup $target) -and ($hash -ne (Get-PreviousModHash $rel))) {
                 Err "Le fichier du jeu a change depuis la sauvegarde : $target"
                 Err "Le jeu a peut-etre ete mis a jour. Verifie l'integrite dans Steam, supprime le dossier backup, puis reinstalle."
                 return $false
@@ -252,6 +260,8 @@ function Do-Status([string]$Game) {
             }
         } elseif ((Test-Path -LiteralPath $backup -PathType Leaf) -and (Test-SameFile $backup $target)) {
             $state = 'original (sauvegarde)'
+        } elseif ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq (Get-PreviousModHash $rel)) {
+            $state = 'installe (version precedente du mod)'
         } elseif ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq (Get-OriginalHash $rel)) {
             $state = 'original (jeu non modifie)'
         } else {

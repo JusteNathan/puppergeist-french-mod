@@ -100,6 +100,14 @@ original_hash() {
   esac
 }
 
+# Empreintes des versions precedentes du mod, pour autoriser une mise a jour.
+previous_mod_hash() {
+  case "$1" in
+    "Puppergeist_Data/sharedassets2.assets")
+      printf '%s\n' "32d243056a0b336c44ee5ed5aec040ca224673b5dcf4a190acd17dbc9e8f3a3d" ;;
+  esac
+}
+
 do_install() {
   local game="$1" rel target backup
   check_payload || return 1
@@ -126,7 +134,7 @@ do_install() {
         return 1
       fi
     elif [ -f "$backup" ]; then
-      if ! cmp -s "$backup" "$target"; then
+      if ! cmp -s "$backup" "$target" && [ "$(sha "$target")" != "$(previous_mod_hash "$rel")" ]; then
         err "Le fichier du jeu a change depuis la sauvegarde : $target"
         err "Le jeu a peut-etre ete mis a jour. Verifie l'integrite dans Steam, supprime le dossier backup, puis reinstalle."
         return 1
@@ -228,6 +236,8 @@ do_status() {
       fi
     elif [ -f "$backup" ] && cmp -s "$backup" "$target"; then
       state="original (sauvegarde)"
+    elif [ "$(sha "$target")" = "$(previous_mod_hash "$rel")" ]; then
+      state="installe (version precedente du mod)"
     elif [ "$(sha "$target")" = "$(original_hash "$rel")" ]; then
       state="original (jeu non modifie)"
     else
