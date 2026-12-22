@@ -1,7 +1,7 @@
 # Héberger le mod et publier le guide Steam
 
 Fichier prêt à envoyer : `dist/PUPPERGEIST-Traduction-Francaise.zip` (environ 0,9 Mo).
-Il contient le dossier `PUPPERGEIST-Traduction-Francaise/` avec le mod, les scripts, le README et le guide.
+Il contient le dossier `PUPPERGEIST-Traduction-Francaise/` avec le mod, les scripts et le README.
 
 ## Option 1 — GitHub Releases (recommandé)
 
@@ -9,7 +9,7 @@ Gratuit, lien stable, pas de compte vendeur, téléchargement direct.
 
 1. Crée un dépôt public sur github.com, nom par exemple `puppergeist-french`.
 2. Décompresse ce dossier de travail dans le dépôt, ou envoie seulement :
-   `mod/`, `Traduction-Francaise.sh`, `Traduction-Francaise.bat`, `Traduction-Francaise.ps1`, `README.txt`, `GUIDE-STEAM.md`.
+   `mod/`, `Traduction-Francaise.sh`, `Traduction-Francaise.bat`, `Traduction-Francaise.ps1`, `README.txt`.
 3. Dans le dépôt : onglet **Releases** → **Create a new release**.
 4. Tag : `v1.0`. Titre : `Traduction française 1.0`.
 5. Joins `dist/PUPPERGEIST-Traduction-Francaise.zip` dans **Attach binaries**.
@@ -37,13 +37,13 @@ Gratuit, sans limite de taille, lien très stable.
 
 1. Page de Puppergeist dans Steam → onglet **Guides** → **Créer un guide**.
 2. Titre : `Traduction française (FR) — installation facile`.
-3. Colle le contenu de `GUIDE-STEAM.md` dans l'éditeur.
+3. Colle le texte du guide dans l'éditeur.
 4. Remplace `[LIEN DU MOD — à coller ici]` par le lien de téléchargement.
 5. Ajoute une image d'en-tête (une capture du jeu en français, ou le drapeau français sur fond sombre).
 6. Langue du guide : **Français**.
 7. Publie.
 
-Note : l'éditeur Steam accepte le BBCode. Les titres `##` et le `**gras**` du fichier restent lisibles en texte brut ; pour un rendu propre dans Steam, remplace les titres par `[h2]...[/h2]` et le gras par `[b]...[/b]`.
+Note : l'éditeur Steam accepte le BBCode. Les titres `##` et le `**gras**` du guide restent lisibles en texte brut ; pour un rendu propre dans Steam, remplace les titres par `[h2]...[/h2]` et le gras par `[b]...[/b]`.
 
 ## Après une mise à jour du jeu
 

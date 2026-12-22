@@ -11,7 +11,6 @@ Contenu :
   Traduction-Francaise.sh               <- lanceur Linux / Steam Deck (menu : installer, desinstaller, etat)
   Traduction-Francaise.bat              <- lanceur Windows (menu : installer, desinstaller, etat)
   Traduction-Francaise.ps1              <- script appele par le .bat
-  GUIDE-STEAM.md                        <- guide complet a copier dans un guide Steam
 
 Le lanceur trouve le dossier du jeu tout seul. A l'installation, il sauvegarde
 les 5 fichiers d'origine dans le dossier "backup" cree a cote du script, puis
