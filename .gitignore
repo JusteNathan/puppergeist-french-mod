@@ -1,0 +1,5 @@
+# Archives à joindre aux Releases GitHub
+dist/*.zip
+
+# Copies de travail locales
+backup/

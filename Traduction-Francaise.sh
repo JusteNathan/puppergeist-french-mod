@@ -1,0 +1,296 @@
+#!/usr/bin/env bash
+# Installateur / desinstallateur de la traduction francaise de Puppergeist (Linux / Steam Deck).
+# Usage : bash Traduction-Francaise.sh [install|uninstall|status] [--path DOSSIER_JEU]
+# Sans argument : menu interactif.
+set -u
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+MOD_DIR="$SCRIPT_DIR/mod"
+BACKUP_DIR="$SCRIPT_DIR/backup"
+MOD_FILES=(
+  "Puppergeist_Data/Managed/Assembly-CSharp.dll"
+  "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle"
+  "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle"
+  "Puppergeist_Data/StreamingAssets/aa/catalog.bin"
+)
+GAME_REL="steamapps/common/Puppergeist"
+
+say() { printf '%s\n' "$*"; }
+err() { printf '%s\n' "$*" >&2; }
+sha() { sha256sum -- "$1" | awk '{print $1}'; }
+
+find_game() {
+  local vdf lib vdfs=(
+    "$HOME/.steam/steam/steamapps/libraryfolders.vdf"
+    "$HOME/.local/share/Steam/steamapps/libraryfolders.vdf"
+    "$HOME/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/libraryfolders.vdf"
+  )
+  for vdf in "${vdfs[@]}"; do
+    [ -f "$vdf" ] || continue
+    while IFS= read -r lib; do
+      [ -n "$lib" ] && [ -d "$lib/$GAME_REL" ] && { printf '%s\n' "$lib/$GAME_REL"; return 0; }
+    done < <(sed -n 's/^[[:space:]]*"path"[[:space:]]*"\(.*\)".*/\1/p' "$vdf")
+  done
+  local base dir
+  for base in /run/media /media /mnt; do
+    [ -d "$base" ] || continue
+    while IFS= read -r dir; do
+      [ -d "$dir/$GAME_REL" ] && { printf '%s\n' "$dir/$GAME_REL"; return 0; }
+    done < <(find "$base" -maxdepth 3 -type d -name steamapps 2>/dev/null)
+  done
+  return 1
+}
+
+# Accepte la racine du jeu (contenant Puppergeist_Data), le dossier Puppergeist_Data,
+# ou un dossier parent contenant Puppergeist/Puppergeist_Data.
+resolve_game() {
+  local p="${1:-}"
+  if [ -n "$p" ]; then
+    p="${p%/}"
+    if [ -d "$p/Puppergeist_Data" ]; then printf '%s\n' "$p"; return 0; fi
+    if [ "$(basename -- "$p")" = "Puppergeist_Data" ]; then printf '%s\n' "$(dirname -- "$p")"; return 0; fi
+    if [ -d "$p/Puppergeist/Puppergeist_Data" ]; then printf '%s\n' "$p/Puppergeist"; return 0; fi
+    printf '%s\n' "$p"
+    return 0
+  fi
+  local found
+  found="$(find_game)" || return 1
+  printf '%s\n' "$found"
+}
+
+check_game() {
+  local game="$1"
+  if ! [ -d "$game/Puppergeist_Data" ]; then
+    err "Dossier de jeu invalide : $game"
+    err "Attendu : le dossier Puppergeist contenant Puppergeist_Data."
+    return 1
+  fi
+  return 0
+}
+
+# Retourne 0 si le jeu tourne.
+game_running() {
+  pgrep -f 'Puppergeist(\.exe|\.x86_64)' >/dev/null 2>&1
+}
+
+check_payload() {
+  local rel
+  for rel in "${MOD_FILES[@]}"; do
+    if [ ! -f "$MOD_DIR/$rel" ]; then
+      err "Fichier du mod manquant : $MOD_DIR/$rel"
+      return 1
+    fi
+  done
+  return 0
+}
+
+original_hash() {
+  case "$1" in
+    "Puppergeist_Data/Managed/Assembly-CSharp.dll")
+      printf '%s\n' "845bbc4008cf256c8e664f8431483449cb01184997c9adf0a6006dbca7cd3f41" ;;
+    "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle")
+      printf '%s\n' "7fdbed25ea1e0b3ca14a890f48aa67408bc96da71402c7330d52c0053997c78b" ;;
+    "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle")
+      printf '%s\n' "a3b6720e44dcf3cd76e36dfa27e98b415f8052a1f43080ee9df9a611307d4d8f" ;;
+    "Puppergeist_Data/StreamingAssets/aa/catalog.bin")
+      printf '%s\n' "1ed4dd36a4d5a127203be55b6c1bcc9b878c4616919c73aa27f52215dd20366d" ;;
+  esac
+}
+
+do_install() {
+  local game="$1" rel target backup
+  check_payload || return 1
+  check_game "$game" || return 1
+  if game_running; then
+    err "Le jeu est lance. Ferme Puppergeist puis relance l'installation."
+    return 1
+  fi
+
+  # Preflight : verifier les fichiers du jeu et la sauvegarde avant toute modification.
+  for rel in "${MOD_FILES[@]}"; do
+    target="$game/$rel"
+    backup="$BACKUP_DIR/$rel"
+    if ! [ -f "$target" ]; then
+      err "Fichier du jeu introuvable : $target"
+      err "Verifie l'integrite des fichiers du jeu dans Steam, puis relance l'installation."
+      return 1
+    fi
+    if cmp -s "$MOD_DIR/$rel" "$target"; then
+      if ! [ -f "$backup" ]; then
+        err "Le mod semble deja copie a la main dans : $target"
+        err "La sauvegarde d'origine est absente : $backup"
+        err "Dans Steam : clic droit sur Puppergeist > Proprietes > Fichiers installes > Verifier l'integrite, puis relance l'installation."
+        return 1
+      fi
+    elif [ -f "$backup" ]; then
+      if ! cmp -s "$backup" "$target"; then
+        err "Le fichier du jeu a change depuis la sauvegarde : $target"
+        err "Le jeu a peut-etre ete mis a jour. Verifie l'integrite dans Steam, supprime le dossier backup, puis reinstalle."
+        return 1
+      fi
+    fi
+  done
+
+  # Sauvegarde des originaux (une seule fois).
+  for rel in "${MOD_FILES[@]}"; do
+    target="$game/$rel"
+    backup="$BACKUP_DIR/$rel"
+    if ! [ -f "$backup" ]; then
+      mkdir -p -- "$(dirname -- "$backup")" || { err "Dossier de sauvegarde impossible : $backup"; return 1; }
+      cp -p -- "$target" "$backup" || { err "Sauvegarde impossible : $rel"; return 1; }
+      if ! cmp -s "$target" "$backup"; then
+        err "Verification de la sauvegarde echouee : $rel"
+        return 1
+      fi
+    fi
+  done
+
+  # Copie du mod dans le jeu.
+  for rel in "${MOD_FILES[@]}"; do
+    target="$game/$rel"
+    cp -f -- "$MOD_DIR/$rel" "$target" || { err "Copie impossible : $rel"; return 1; }
+    if ! cmp -s "$MOD_DIR/$rel" "$target"; then
+      err "Verification echouee apres copie : $rel"
+      return 1
+    fi
+  done
+  say "Traduction francaise installee dans : $game"
+  say "Sauvegarde des originaux : $BACKUP_DIR"
+  say "Lance le jeu : les textes doivent etre en francais."
+  return 0
+}
+
+do_uninstall() {
+  local game="$1" rel target backup any_backup=0 any_mod=0 missing=0
+  check_game "$game" || return 1
+  if game_running; then
+    err "Le jeu est lance. Ferme Puppergeist puis relance la desinstallation."
+    return 1
+  fi
+  for rel in "${MOD_FILES[@]}"; do
+    target="$game/$rel"
+    backup="$BACKUP_DIR/$rel"
+    [ -f "$backup" ] && any_backup=1
+    [ -f "$target" ] && cmp -s "$MOD_DIR/$rel" "$target" && any_mod=1
+  done
+  if [ "$any_backup" -eq 0 ]; then
+    if [ "$any_mod" -eq 1 ]; then
+      err "Sauvegarde d'origine introuvable : $BACKUP_DIR"
+      err "Dans Steam : clic droit sur Puppergeist > Proprietes > Fichiers installes > Verifier l'integrite des fichiers du jeu."
+      return 1
+    fi
+    say "Rien a desinstaller : la traduction n'est pas installee dans $game"
+    return 0
+  fi
+  # Preflight : toutes les sauvegardes doivent exister avant de restaurer.
+  for rel in "${MOD_FILES[@]}"; do
+    if ! [ -f "$BACKUP_DIR/$rel" ]; then
+      err "Sauvegarde manquante : $BACKUP_DIR/$rel"
+      missing=1
+    fi
+  done
+  if [ "$missing" -ne 0 ]; then
+    err "Restauration annulee : sauvegarde incomplete. Verifie l'integrite dans Steam."
+    return 1
+  fi
+  for rel in "${MOD_FILES[@]}"; do
+    target="$game/$rel"
+    backup="$BACKUP_DIR/$rel"
+    mkdir -p -- "$(dirname -- "$target")" || { err "Dossier cible impossible : $target"; return 1; }
+    cp -f -- "$backup" "$target" || { err "Restauration impossible : $rel"; return 1; }
+    if ! cmp -s "$backup" "$target"; then
+      err "Verification echouee apres restauration : $rel"
+      return 1
+    fi
+  done
+  say "Traduction francaise desinstallee (fichiers d'origine restaures)."
+  say "Le jeu est revenu a l'anglais."
+  return 0
+}
+
+do_status() {
+  local game="$1" rel target backup state
+  check_game "$game" || return 1
+  say "Jeu : $game"
+  for rel in "${MOD_FILES[@]}"; do
+    target="$game/$rel"
+    backup="$BACKUP_DIR/$rel"
+    if [ ! -f "$target" ]; then
+      state="absent"
+    elif cmp -s "$MOD_DIR/$rel" "$target"; then
+      if [ -f "$backup" ]; then
+        state="installe (identique au mod)"
+      else
+        state="installe (identique au mod, sans sauvegarde d'origine !)"
+      fi
+    elif [ -f "$backup" ] && cmp -s "$backup" "$target"; then
+      state="original (sauvegarde)"
+    elif [ "$(sha "$target")" = "$(original_hash "$rel")" ]; then
+      state="original (jeu non modifie)"
+    else
+      state="present mais different du mod (jeu mis a jour ?)"
+    fi
+    printf '  %s\n    -> %s\n' "$rel" "$state"
+  done
+  return 0
+}
+
+usage() {
+  say "Usage : $0 [install|uninstall|status] [--path DOSSIER_JEU]"
+  say "Sans argument : menu interactif."
+  say "DOSSIER_JEU = .../steamapps/common/Puppergeist (detecte automatiquement sinon)."
+}
+
+main() {
+  local action="" custom_path=""
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      install|uninstall|status) action="$1" ;;
+      --path)
+        shift
+        [ $# -gt 0 ] || { err "--path attend un dossier"; return 2; }
+        custom_path="$1"
+        ;;
+      -h|--help) usage; return 0 ;;
+      *) err "Option inconnue : $1"; usage; return 2 ;;
+    esac
+    shift
+  done
+
+  local game
+  if ! game="$(resolve_game "$custom_path")"; then
+    if [ -n "$action" ] || ! [ -t 0 ]; then
+      err "Jeu introuvable automatiquement. Relance avec --path DOSSIER_JEU."
+      err "DOSSIER_JEU = .../steamapps/common/Puppergeist"
+      return 1
+    fi
+    err "Jeu introuvable automatiquement."
+    read -r -p "Chemin du dossier du jeu (contenant Puppergeist_Data) : " custom_path || return 1
+    game="$(resolve_game "$custom_path")" || { err "Dossier invalide."; return 1; }
+  fi
+
+  if [ -z "$action" ]; then
+    if ! [ -t 0 ]; then usage; return 2; fi
+    say "=== Puppergeist - traduction francaise ==="
+    say "Jeu : $game"
+    say "  1) Installer"
+    say "  2) Desinstaller"
+    say "  3) Etat"
+    local choice
+    read -r -p "Choix [1-3] : " choice || return 0
+    case "$choice" in
+      1) action=install ;;
+      2) action=uninstall ;;
+      3) action=status ;;
+      *) err "Choix invalide."; return 2 ;;
+    esac
+  fi
+
+  case "$action" in
+    install) do_install "$game" ;;
+    uninstall) do_uninstall "$game" ;;
+    status) do_status "$game" ;;
+  esac
+}
+
+main "$@"
