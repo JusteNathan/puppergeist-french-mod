@@ -111,7 +111,7 @@ function Get-PreviousModHashes([string]$Rel) {
     switch ($Rel) {
         'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-string-tables-english(en)_assets_all.bundle' { return @('3061ABD4E90DCB90C5F8ED2F1E90E319315A2ECEEBB43B9B156E7B2CE37A2C20', 'B4C4A15BA1B3E72D619A3CECCD7C4A13D6FA217F830A43233772537AF338FC9EF') }
         'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-assets-english(en)_assets_all.bundle' { return @('1762E5400640C549E4AFB72998175DD231A365C02E637A894A1317EEBD5848C0') }
-        'Puppergeist_Data\StreamingAssets\aa\catalog.bin' { return @('A883650112292C9165BA391522159DDAE59C2C31D3C2A00DFA4B34866AAB030C') }
+        'Puppergeist_Data\StreamingAssets\aa\catalog.bin' { return @('A883650112292C9165BA391522159DDAE59C2C31D3C2A00DFA4B34866AAB030C', '5CDC1FC9CD215C6D9F47316C47B55A4D05C74994AF6617D7F472E3FB3C8DEB31') }
         'Puppergeist_Data\sharedassets2.assets' { return @('FE62C26849F3FDA54B9D97DAECE0944472FB6897FEA6D95F8E315437F65A219C') }
     }
     return @()

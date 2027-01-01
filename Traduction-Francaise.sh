@@ -108,7 +108,7 @@ previous_mod_hash() {
     "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle")
       printf '%s\n' "1762e5400640c549e4afb72998175dd231a365c02e637a894a1317eebd5848c0" ;;
     "Puppergeist_Data/StreamingAssets/aa/catalog.bin")
-      printf '%s\n' "a883650112292c9165ba391522159ddae59c2c31d3c2a00dfa4b34866aab030c" ;;
+      printf '%s\n' "a883650112292c9165ba391522159ddae59c2c31d3c2a00dfa4b34866aab030c" "5cdc1fc9cd215c6d9f47316c47b55a4d05c74994af6617d7f472e3fb3c8deb31" ;;
     "Puppergeist_Data/sharedassets2.assets")
       printf '%s\n' "fe62c26849f3fda54b9d97daece0944472fb6897fea6d95f8e315437f65a219c" ;;
   esac
