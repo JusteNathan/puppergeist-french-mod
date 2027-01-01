@@ -104,10 +104,22 @@ original_hash() {
 previous_mod_hash() {
   case "$1" in
     "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-string-tables-english(en)_assets_all.bundle")
-      printf '%s\n' "3061abd4e90dcb90c5f8ed2f1e90e319315a2eceebb43b9b156e7b2ce37a2c20" ;;
+      printf '%s\n' "3061abd4e90dcb90c5f8ed2f1e90e319315a2eceebb43b9b156e7b2ce37a2c20" "b4c4a15ba1b3e72d619a3cecd7c4a13d6fa217f830a43233772537af338fc9ef" ;;
+    "Puppergeist_Data/StreamingAssets/aa/StandaloneWindows64/localization-assets-english(en)_assets_all.bundle")
+      printf '%s\n' "1762e5400640c549e4afb72998175dd231a365c02e637a894a1317eebd5848c0" ;;
+    "Puppergeist_Data/StreamingAssets/aa/catalog.bin")
+      printf '%s\n' "a883650112292c9165ba391522159ddae59c2c31d3c2a00dfa4b34866aab030c" ;;
     "Puppergeist_Data/sharedassets2.assets")
       printf '%s\n' "fe62c26849f3fda54b9d97daece0944472fb6897fea6d95f8e315437f65a219c" ;;
   esac
+}
+
+is_previous_mod_hash() {
+  local rel="$1" sum="$2" h
+  while IFS= read -r h; do
+    [ -n "$h" ] && [ "$sum" = "$h" ] && return 0
+  done < <(previous_mod_hash "$rel")
+  return 1
 }
 
 do_install() {
@@ -136,7 +148,7 @@ do_install() {
         return 1
       fi
     elif [ -f "$backup" ]; then
-      if ! cmp -s "$backup" "$target" && [ "$(sha "$target")" != "$(previous_mod_hash "$rel")" ]; then
+      if ! cmp -s "$backup" "$target" && ! is_previous_mod_hash "$rel" "$(sha "$target")"; then
         err "Le fichier du jeu a change depuis la sauvegarde : $target"
         err "Le jeu a peut-etre ete mis a jour. Verifie l'integrite dans Steam, supprime le dossier backup, puis reinstalle."
         return 1
@@ -238,7 +250,7 @@ do_status() {
       fi
     elif [ -f "$backup" ] && cmp -s "$backup" "$target"; then
       state="original (sauvegarde)"
-    elif [ "$(sha "$target")" = "$(previous_mod_hash "$rel")" ]; then
+    elif is_previous_mod_hash "$rel" "$(sha "$target")"; then
       state="installe (version precedente du mod)"
     elif [ "$(sha "$target")" = "$(original_hash "$rel")" ]; then
       state="original (jeu non modifie)"

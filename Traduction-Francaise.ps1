@@ -107,12 +107,18 @@ function Get-OriginalHash([string]$Rel) {
     return ''
 }
 
-function Get-PreviousModHash([string]$Rel) {
+function Get-PreviousModHashes([string]$Rel) {
     switch ($Rel) {
-        'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-string-tables-english(en)_assets_all.bundle' { return '3061ABD4E90DCB90C5F8ED2F1E90E319315A2ECEEBB43B9B156E7B2CE37A2C20' }
-        'Puppergeist_Data\sharedassets2.assets' { return 'FE62C26849F3FDA54B9D97DAECE0944472FB6897FEA6D95F8E315437F65A219C' }
+        'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-string-tables-english(en)_assets_all.bundle' { return @('3061ABD4E90DCB90C5F8ED2F1E90E319315A2ECEEBB43B9B156E7B2CE37A2C20', 'B4C4A15BA1B3E72D619A3CECCD7C4A13D6FA217F830A43233772537AF338FC9EF') }
+        'Puppergeist_Data\StreamingAssets\aa\StandaloneWindows64\localization-assets-english(en)_assets_all.bundle' { return @('1762E5400640C549E4AFB72998175DD231A365C02E637A894A1317EEBD5848C0') }
+        'Puppergeist_Data\StreamingAssets\aa\catalog.bin' { return @('A883650112292C9165BA391522159DDAE59C2C31D3C2A00DFA4B34866AAB030C') }
+        'Puppergeist_Data\sharedassets2.assets' { return @('FE62C26849F3FDA54B9D97DAECE0944472FB6897FEA6D95F8E315437F65A219C') }
     }
-    return ''
+    return @()
+}
+
+function Test-PreviousModHash([string]$Rel, [string]$Hash) {
+    return (Get-PreviousModHashes $Rel) -contains $Hash
 }
 
 function Do-Install([string]$Game) {
@@ -142,7 +148,7 @@ function Do-Install([string]$Game) {
             }
         } elseif (Test-Path -LiteralPath $backup -PathType Leaf) {
             $hash = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash
-            if (-not (Test-SameFile $backup $target) -and ($hash -ne (Get-PreviousModHash $rel))) {
+            if (-not (Test-SameFile $backup $target) -and (-not (Test-PreviousModHash $rel $hash))) {
                 Err "Le fichier du jeu a change depuis la sauvegarde : $target"
                 Err "Le jeu a peut-etre ete mis a jour. Verifie l'integrite dans Steam, supprime le dossier backup, puis reinstalle."
                 return $false
@@ -261,7 +267,7 @@ function Do-Status([string]$Game) {
             }
         } elseif ((Test-Path -LiteralPath $backup -PathType Leaf) -and (Test-SameFile $backup $target)) {
             $state = 'original (sauvegarde)'
-        } elseif ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq (Get-PreviousModHash $rel)) {
+        } elseif (Test-PreviousModHash $rel ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash)) {
             $state = 'installe (version precedente du mod)'
         } elseif ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq (Get-OriginalHash $rel)) {
             $state = 'original (jeu non modifie)'
